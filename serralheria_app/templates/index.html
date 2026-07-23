@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ empresa.nome }} | Serralheria & Estruturas Metálicas em {{ empresa.cidade }}</title>
+    <meta name="description" content="1/3 Serralheria em Arraial d'Ajuda. Portões em madeira e ferro, móveis industriais, esquadrias sob medida e estruturas metálicas. WhatsApp (73) 988124124.">
+    
+    <!-- FontAwesome & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="brand-logo">
+                <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Logo 1/3 Serralheria">
+                <div class="brand-text">
+                    <span class="brand-title">1/3 <span>SERRALHERIA</span></span>
+                    <span class="brand-subtitle">{{ empresa.cidade }}</span>
+                </div>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#inicio" class="active">Início</a></li>
+                <li><a href="#sobre">Sobre Nós</a></li>
+                <li><a href="#servicos">Serviços</a></li>
+                <li><a href="#galeria">Galeria</a></li>
+                <li><a href="#orcamento">Orçamento</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+
+            <div class="header-cta">
+                <a href="https://wa.me/{{ empresa.whatsapp }}" target="_blank" class="header-phone">
+                    <i class="fa-brands fa-whatsapp"></i> {{ empresa.telefone }}
+                </a>
+                <a href="#orcamento" class="btn-primary" style="padding: 10px 20px; font-size: 0.85rem;">
+                    Pedir Orçamento
+                </a>
+            </div>
+
+            <button class="mobile-menu-toggle" aria-label="Abrir Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION COM FOTO REAL -->
+    <section id="inicio" class="hero" style="background: radial-gradient(circle at 70% 30%, rgba(243, 107, 33, 0.18) 0%, transparent 60%), linear-gradient(to bottom, rgba(10, 11, 14, 0.8), rgba(10, 11, 14, 0.95)), url('{{ url_for('static', filename='images/trabalho_estufa.jpg') }}') center/cover no-repeat;">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fa-solid fa-fire"></i> Tradição & Qualidade em Ferro
+                </div>
+                <h1 class="hero-title">
+                    Arte & Força em <span class="glow">Estruturas Metálicas</span>
+                </h1>
+                <p class="hero-description">
+                    Trabalhos de serralheria sob medida em <strong>Arraial d'Ajuda</strong>. Fabricação artesanal de portões em ferro e madeira, móveis industriais, esquadrias finas e estruturas metálicas.
+                </p>
+                <div class="hero-actions">
+                    <a href="https://wa.me/{{ empresa.whatsapp }}" target="_blank" class="btn-primary">
+                        <i class="fa-brands fa-whatsapp"></i> Falar no WhatsApp
+                    </a>
+                    <a href="#galeria" class="btn-secondary">
+                        <i class="fa-solid fa-images"></i> Ver Projetos Reais
+                    </a>
+                </div>
+            </div>
+
+            <!-- CARD DO LOGO EM DESTAQUE -->
+            <div class="hero-card">
+                <div class="hero-logo-wrapper">
+                    <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="1/3 Serralheria Arraial d'Ajuda">
+                </div>
+                <div class="hero-card-info">
+                    <h3>1/3 Serralheria</h3>
+                    <p><i class="fa-solid fa-location-dot"></i> {{ empresa.cidade }}</p>
+                    <div class="phone-pill">
+                        <i class="fa-brands fa-whatsapp" style="color: #25d366;"></i> {{ empresa.telefone }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BARRA DE ESTATÍSTICAS -->
+    <div class="stats-bar">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-icon"><i class="fa-solid fa-hammer"></i></div>
+                <div class="stat-content">
+                    <h4>Trabalho Artesanal</h4>
+                    <p>Corte, solda e montagem fina</p>
+                </div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <div class="stat-content">
+                    <h4>Durabilidade & Proteção</h4>
+                    <p>Tratamento especial contra maresia</p>
+                </div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon"><i class="fa-solid fa-ruler-combined"></i></div>
+                <div class="stat-content">
+                    <h4>Sob Medida</h4>
+                    <p>Design exclusivo para cada projeto</p>
+                </div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon"><i class="fa-solid fa-location-dot"></i></div>
+                <div class="stat-content">
+                    <h4>Arraial d'Ajuda & Região</h4>
+                    <p>Atendimento local e rápido</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SOBRE NÓS -->
+    <section id="sobre" class="section">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-card-box">
+                    <span class="section-tag">Sobre a 1/3 Serralheria</span>
+                    <h2 class="section-title">Construções em Metal com Qualidade e Precisão</h2>
+                    <div class="about-text">
+                        <p>
+                            Localizada em <strong>Arraial d'Ajuda</strong>, a <strong>1/3 Serralheria</strong> desenvolve projetos em ferro, aço carbono e madeira para quem busca resistência, segurança e design sofisticado.
+                        </p>
+                        <p>
+                            De portões de alta durabilidade até móveis no estilo industrial e estruturas envidraçadas completas, cada peça é feita com soldagem reforçada e acabamento técnico impecável.
+                        </p>
+                    </div>
+                    <div class="about-features">
+                        <div class="feature-check"><i class="fa-solid fa-circle-check"></i> Solda de Alta Resistência</div>
+                        <div class="feature-check"><i class="fa-solid fa-circle-check"></i> Integração Ferro + Madeira</div>
+                        <div class="feature-check"><i class="fa-solid fa-circle-check"></i> Esquadrias com Vitrais</div>
+                        <div class="feature-check"><i class="fa-solid fa-circle-check"></i> Orçamento Sem Compromisso</div>
+                    </div>
+                </div>
+
+                <div style="position: relative;">
+                    <img src="{{ url_for('static', filename='images/trabalho_portao.jpg') }}" alt="Portão 1/3 Serralheria" style="border-radius: var(--radius-lg); border: 1px solid var(--border-orange); box-shadow: var(--shadow-soft); width: 100%; object-fit: cover; max-height: 480px;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section id="servicos" class="section" style="background: var(--bg-surface);">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">O que fazemos</span>
+                <h2 class="section-title">Especialidades da 1/3 Serralheria</h2>
+                <p class="section-subtitle">Soluções completas em serralheria e estruturas metálicas em Arraial d'Ajuda.</p>
+            </div>
+
+            <div class="services-grid">
+                {% for s in servicos %}
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fa-solid {{ s.icone }}"></i>
+                    </div>
+                    <h3>{{ s.titulo }}</h3>
+                    <p>{{ s.descricao }}</p>
+                    <a href="#orcamento" class="service-link">Solicitar Orçamento <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERIA DE TRABALHOS REAIS -->
+    <section id="galeria" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Portfólio Real</span>
+                <h2 class="section-title">Galeria de Trabalhos Entregues</h2>
+                <p class="section-subtitle">Veja fotos reais de projetos produzidos pela 1/3 Serralheria.</p>
+            </div>
+
+            <!-- Filtros da Galeria -->
+            <div class="gallery-filters">
+                <button class="filter-btn active" data-filter="todos">Todos os Trabalhos</button>
+                <button class="filter-btn" data-filter="portoes">Portões</button>
+                <button class="filter-btn" data-filter="moveis">Móveis Industriais</button>
+                <button class="filter-btn" data-filter="estruturas">Estruturas & Estufas</button>
+                <button class="filter-btn" data-filter="grades">Esquadrias & Vidros</button>
+            </div>
+
+            <!-- Grid de Fotos Reais -->
+            <div class="gallery-grid">
+                {% for p in projetos %}
+                <div class="gallery-card" data-category="{{ p.categoria }}">
+                    <div class="gallery-image-box">
+                        <img src="{{ url_for('static', filename='images/' + p.imagem) }}" alt="{{ p.titulo }}">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h4>{{ p.titulo }}</h4>
+                                <p>{{ p.descricao }}</p>
+                            </div>
+                        </div>
+                        <div class="expand-icon"><i class="fa-solid fa-expand"></i></div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- FORMULÁRIO DE ORÇAMENTO -->
+    <section id="orcamento" class="section" style="background: var(--bg-surface);">
+        <div class="container">
+            <div class="quote-wrapper">
+                <div class="quote-grid">
+                    <div>
+                        <span class="section-tag">Orçamento Rápido</span>
+                        <h2 class="section-title" style="font-size: 2.2rem;">Fale Diretamente com o Serralheiro</h2>
+                        <p style="color: var(--text-muted); margin-bottom: 30px;">
+                            Preencha as informações para ser redirecionado ao WhatsApp <strong>{{ empresa.telefone }}</strong> com o seu pedido já formatado.
+                        </p>
+
+                        <div style="background: rgba(10, 11, 14, 0.5); padding: 20px; border-radius: var(--radius-md); border: 1px solid var(--border-steel);">
+                            <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 14px;">
+                                <i class="fa-brands fa-whatsapp" style="font-size: 1.8rem; color: #25d366;"></i>
+                                <div>
+                                    <strong style="display: block; color: #fff;">WhatsApp 1/3 Serralheria</strong>
+                                    <span style="color: var(--text-muted); font-size: 0.9rem;">{{ empresa.telefone }}</span>
+                                </div>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 14px;">
+                                <i class="fa-solid fa-location-dot" style="font-size: 1.5rem; color: var(--accent-orange);"></i>
+                                <div>
+                                    <strong style="display: block; color: #fff;">Localização</strong>
+                                    <span style="color: var(--text-muted); font-size: 0.9rem;">{{ empresa.endereco }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FORMULÁRIO -->
+                    <form id="quoteForm">
+                        <div class="form-group">
+                            <label for="nome">Seu Nome *</label>
+                            <input type="text" id="nome" class="form-control" placeholder="Ex: João Souza" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="telefone">Seu Telefone / WhatsApp *</label>
+                            <input type="tel" id="telefone" class="form-control" placeholder="(73) 98812-4124" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="servico">Tipo de Trabalho *</label>
+                            <select id="servico" class="form-control" required>
+                                <option value="Portão em Ferro e Madeira">Portão em Ferro e Madeira</option>
+                                <option value="Móvel Estilo Industrial">Móvel Estilo Industrial</option>
+                                <option value="Estrutura Metálica / Estufa">Estrutura Metálica ou Estufa</option>
+                                <option value="Esquadria / Janela em Ferro">Esquadria ou Janela em Ferro</option>
+                                <option value="Suporte ou Peça Especial">Suporte ou Peça Especial em Ferro</option>
+                                <option value="Outro Serviço de Serralheria">Outro Serviço de Serralheria</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="mensagem">Detalhes do Projeto ou Medidas</label>
+                            <textarea id="mensagem" class="form-control" placeholder="Descreva o que você precisa (ex: medidas, lugar de entrega em Arraial d'Ajuda)..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
+                            <i class="fa-brands fa-whatsapp"></i> Chamar no WhatsApp (73) 988124124
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contato" class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="brand-logo">
+                        <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="1/3 Serralheria">
+                        <div class="brand-text">
+                            <span class="brand-title">1/3 <span>SERRALHERIA</span></span>
+                            <span class="brand-subtitle">{{ empresa.cidade }}</span>
+                        </div>
+                    </div>
+                    <p>Serralheria artesanal e esquadrias de alta qualidade em Arraial d'Ajuda - Porto Seguro, BA.</p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Navegação</h4>
+                    <ul>
+                        <li><a href="#inicio">Início</a></li>
+                        <li><a href="#sobre">Sobre Nós</a></li>
+                        <li><a href="#servicos">Serviços</a></li>
+                        <li><a href="#galeria">Galeria Real</a></li>
+                        <li><a href="#orcamento">Pedir Orçamento</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Trabalhos</h4>
+                    <ul>
+                        <li><a href="#galeria">Portões Ferro & Madeira</a></li>
+                        <li><a href="#galeria">Móveis Industriais</a></li>
+                        <li><a href="#galeria">Estufas Metálicas</a></li>
+                        <li><a href="#galeria">Esquadrias & Vitrais</a></li>
+                        <li><a href="#galeria">Suportes de Ferro</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Atendimento</h4>
+                    <ul class="contact-info-list">
+                        <li>
+                            <i class="fa-solid fa-phone"></i>
+                            <div>{{ empresa.telefone }}</div>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-location-dot"></i>
+                            <div>{{ empresa.endereco }}</div>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-clock"></i>
+                            <div>{{ empresa.horario }}</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 <strong>1/3 Serralheria - Arraial d'Ajuda</strong>. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOTÃO FLUTUANTE WHATSAPP -->
+    <a href="https://wa.me/{{ empresa.whatsapp }}" target="_blank" class="whatsapp-float" title="Falar com 1/3 Serralheria no WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- LIGHTBOX MODAL -->
+    <div id="lightboxModal" class="lightbox-modal">
+        <div class="lightbox-content">
+            <button id="lightboxClose" class="lightbox-close"><i class="fa-solid fa-xmark"></i></button>
+            <img id="lightboxImg" class="lightbox-img" src="" alt="Projeto Real Ampliado">
+            <div class="lightbox-details">
+                <h4 id="lightboxTitle" style="color: #fff; font-size: 1.4rem; margin-bottom: 6px;"></h4>
+                <p id="lightboxDesc" style="color: var(--accent-orange); font-weight: 600;"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
